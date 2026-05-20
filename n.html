@@ -1,0 +1,55 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="n.css">
+    </head>
+    <body>
+        <div class="container">
+            <h2>Age checker</h2>
+                <br><input class="en" type="Text" placeholder="enter your age" id="age"></br>
+                <button onclick="checkage()"class="bt">check Age</button>
+            <p id="ageResult"></p>
+        </div>
+        <div class="hero">
+           <h2>Even/odd checker</h2>
+                <br><input class="en" type="Text" placeholder="enter a number" id="number"></br>
+                <button onclick="checkNumber()"class="bt">check Number</button>
+            <p id="numberResult"></p>
+        </div>
+        <div class="zero">
+            <h2>Simple calculator</h2>
+                <br><input class="en" type="Text" placeholder="enter first number" id="calc1"></br>
+                <br><input class="en" type="Text" placeholder="enter second number" id="calc2"></br>
+                <button onclick="checksum()"class="bt">check Sum</button>
+            <p id="sumResult"></p>
+        </div>
+    </body>
+    <script>
+        function checkage()
+        {
+            let age = document.getElementById("age").value;
+            if (age >=18)
+            {
+                document.getElementById("ageResult").innerText = "You are an Adult";
+            } else {
+                document.getElementById("ageResult").innerText = "You are a Minor";
+            }
+        }
+        function checkNumber() 
+        {
+            let number = document.getElementById("number").value;
+            if (number % 2 === 0) 
+            {
+                document.getElementById("numberResult").innerText = "The number is Even";
+            } else {
+                document.getElementById("numberResult").innerText = "The number is Odd";
+            }
+        }
+        function checksum() 
+        {
+            let num1 = parseFloat(document.getElementById("calc1").value);
+            let num2 = parseFloat(document.getElementById("calc2").value);
+            let sum = num1 + num2;
+            document.getElementById("sumResult").innerText = "The sum is: " + sum;
+        }
+    </script>
+</html>

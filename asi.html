@@ -1,0 +1,64 @@
+<html>
+    <head>
+        <title>Student Card Generator</title>
+        <link rel="stylesheet" href="asi.css">
+    </head>
+
+    <body>
+        <div class="container">
+            
+            <h1>Student Card Generator</h1>
+
+            <br><input type="text" id="name" placeholder="Enter Student Name" /></br>
+            <br><input type="text" id="course" placeholder="Enter Course" /></br>
+            <br><input type="text" id="college" placeholder="Enter College Name" /></br>
+            <br><button onclick="addStudent()">generate card</button></br>
+            <div id="studentcard"></div>
+   
+     <script>
+         
+        let students = [];
+
+        
+        function addStudent() {
+            
+            let name = document.getElementById("name").value;
+            let course = document.getElementById("course").value;
+            let college = document.getElementById("college").value;
+
+            
+            let student = {
+                name1: name,
+                course1: course,
+                college1: college
+            };
+
+          
+            students.push(student);
+
+         
+            let result = "";
+
+          
+            for (let i = 0; i < students.length; i++) {
+                result += `
+                    <div class="card">
+                        <h2>${students[i].name1}</h2>
+                        <p><strong>Course:</strong> ${students[i].course1}</p>
+                        <p><strong>College:</strong> ${students[i].college1}</p>
+                    </div>
+                `;
+            }
+
+            
+            document.getElementById("studentcard").innerHTML = result;
+
+           
+            document.getElementById("name").value = "";
+            document.getElementById("course").value = "";
+            document.getElementById("college").value = "";
+        }
+    </script>
+       
+</body>
+</html>

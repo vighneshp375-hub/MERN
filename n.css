@@ -1,0 +1,42 @@
+body 
+{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: rgba(226, 215, 188, 0.997);
+}
+
+.container 
+{
+    background-color: rgba(253, 255, 253, 0.997);
+    width:1000px;
+    padding: 10px;
+    box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.5);
+    border-radius: 20px;
+}
+.bt
+{
+    background-color: rgb(39, 9, 144);
+}
+.en
+{
+    width :1000px;
+}
+.hero 
+{
+   background-color: rgba(245, 245, 245, 0.997);
+   width: 1300px;
+   padding: 10px;
+   box-shadow:  4px 4px 4px rgba(0, 0, 0, 0.5);
+   border-radius: 20px;
+   margin-top: 10px;
+}
+.zero 
+{
+    background-color: rgba(253, 255, 253, 0.997);
+    width:1300px;
+    padding: 10px;
+    box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.5);
+    border-radius: 20px;
+    margin-top: 10px;
+}
