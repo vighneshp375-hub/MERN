@@ -1,20 +1,76 @@
 <html>
-<head>
-    <title>simple task tracker</title>
-    <style>
-        /* Your CSS styles here */
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f0f0f0;
-            margin: 0;
-            padding: 20px;
+    <head>
+        <title> Simple Task Tracker</title>
+<style>
+    .task-input{
+background-color: beige;
+ border-radius: 40px;
+ margin: 40;
+ width :auto;
+ box-shadow: 4px;
+ align-items: center;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+    }
+    .add-button{
+        background-color: rgb(58, 58, 123);
+        padding :10px 20px ;
+        border: none;
+        border-radius: 5px;
+        margin-top: 10px;
+        cursor: pointer;
+        
+    }
+    .clear-button{
+        background-color: blueviolet;
+        padding: 10px 20px;
+        border-radius: 5px;
+        border: none;
+        margin-top: 10px;
+        cursor: pointer;
+    }
+    
+</style>
+    </head>
+    <body>  
+        <div class="task-input">
+            <h1> Task Tracker</h1>
+            <input type="text" placeholder="enter a Task" id="taskname"><br></br>
+            <input type="text" placeholder="enter task category" id="category">
+            <button class="add-button" onclick="addTask()">Add Task</button><br></br>
+            <button class="clear-button" onclick="clearAllTask()">Clear List</button>
+             </div>
+             <div id="taskContainer"></div>
+  </body>
+  <script>  
+    let tasks = [];
+    function addTask() {
+        let taskname = document.getElementById("taskname").value;
+        let category = document.getElementById("category").value;
+        let task ={
+            name: taskname,
+            category: category
+        };
+        tasks.push(task);
+        displayTasks();
+    }
+    function displayTasks() {
+        let result ="";
+        for (let i = 0; i < tasks.length; i++) {
+            result += `
+            <div class="task-card>"
+                <h2>${tasks[i].name}</h2>
+                <p><strong><Category:</strong> ${tasks[i].category}</p>
+                </div>`;
+
         }
-    </style>
-</head>
-<body>  
-    <div class="container">
-        <h1>my Task Tracker</h1>
-        <input type="text" id="taskInput" placeholder="Enter a new task">
-        <button onclick="addTask()">Add Task</button>
-        <ul id="taskList"></ul>
-       
+        document.getElementById("taskContainer").innerHTML = result;
+
+    }
+    function clearAllTask () {
+        tasks = [];
+        displayTasks();
+    }
+  </script>
+</html>

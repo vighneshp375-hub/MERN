@@ -1,0 +1,80 @@
+<html>
+    <head>
+        <title></title>
+        <style>
+            .container{
+                background-color: rgb(192, 31, 216);
+                border-radius: 40px;
+                margin: 40px;
+                width :auto;
+                box-shadow: 4px;
+                align-items: center;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .btn{
+                background-color: rgb(23, 88, 230);
+                padding :10px 20px ;
+                border: none;
+            }
+            .card{
+                background-color: rgb(71, 192, 79);
+                border-radius: 10px;
+                padding: 20px;
+                margin: 10px;
+                width: 300px;
+                box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+            }
+            .delete-button{
+                background-color: red;
+                padding: 5px 10px;
+                border: none;
+                border-radius: 5px;
+                margin-top: 10px;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>campus Complaint Box</h1>
+            <input type="text" placeholder="enter student name" id="studentname"><br></br>
+            <textarea placeholder="enter  complaint" id="complainttext"></textarea><br></br>
+            <button class="btn"onclick="addComplaint()">Add Complaint</button>
+            <div id="complaintContainer"></div>
+        </div>
+    </body>
+    <script>
+        let complaints = [];
+        function addComplaint() {
+            let studentname = document.getElementById("studentname").value;
+            let complainttext = document.getElementById("complainttext").value;
+            let complaint = {
+                name: studentname,
+                text: complainttext
+            };
+            complaints.push(complaint);
+            displayComplaints();
+        }
+        function displayComplaints() {
+            let result = "";
+            for (let i = 0; i < complaints.length; i++) {
+                result += `
+                <div class="card">
+                    <h2>${complaints[i].name}</h2>
+                    <p>${complaints[i].text}</p>
+                    <button class="delete-button" onclick="deleteComplaint(${i})">Delete</button>
+                    <img src="c:\Users\Asus\Pictures\Camera Roll\WIN_20260519_17_45_35_Pro.jpg" alt="Delete" class="delete-button" onclick="deleteComplaint(${i})">
+                </div>`;
+            }
+            document.getElementById("complaintContainer").innerHTML = result;
+        }
+        function deleteComplaint(index) {
+            complaints.splice(index, 1);
+            displayComplaints();
+        }
+        
+    
+    </script>
+</html>
